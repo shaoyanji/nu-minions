@@ -1,0 +1,21 @@
+# MinionS protocol spec
+# Both local and remote use Ollama with qwen3.6
+# Override remote.url for cloud models (OpenAI-compatible endpoints)
+{
+  remote: {
+    url: "http://localhost:11434/api/generate"
+    model: "qwen3.6"
+  }
+  local: {
+    url: "http://localhost:11434/api/generate"
+    model: "qwen3.6"
+  }
+  chunking: {
+    strategy: "section"
+    size: 3000
+    overlap: 20
+  }
+  max_rounds: 3
+  max_jobs_per_round: 16
+  parallel: false
+}
